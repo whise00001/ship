@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>具智慧遙控導航系統之無人船設計</title>
+
+    <!-- 样式 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- 地圖 -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script> 
+
+    <!-- Socket.IO & JS -->
+    <script src="https://cdn.socket.io/3.1.3/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/newmap.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/data.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/video.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/hud.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/guide.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#home">姿態圖和影像</a></li>
+                <li><a href="#about">船體資訊</a></li>
+                <li><a href="#air_route">航線</a></li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">更多資訊 <i class="arrow"></i></a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('video_feed') }}">影像數據</a>
+                        <a href="{{ url_for('mjpeg') }}">系統設定</a>
+                        <a href="{{ url_for('get_data') }}">完整資料</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+<div class="container">
+    <section id="home"></section>
+    
+    <h1>具智慧遙控導航系統之無人船設計</h1>
+
+    <!-- 連線狀態 -->
+    <div class="connection-status">
+        <div class="status-group">
+            <div id="data-connection-status"  class="status disconnected">數據連接：等待更新</div>
+            <div id="video-connection-status" class="status disconnected">影像連接：等待更新</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- 左側面板 -->
+        <div class="left-panel">
+            <!-- 影像與HUD左右並排 -->
+            <div class="media-row">
+                <div class="video-container">
+                    <img id="video-stream" src="{{ url_for('video_feed') }}" alt="即時影像">
+                </div>
+                <div class="hud-container">
+                    <canvas id="hud" width="400" height="400"></canvas>
+                </div>
+            </div>
+            <section id="about"></section>
+            <!-- 數據 -->
+
+            <div class="data-section">
+                <h2>即時數據圖表</h2>
+                <div style="width: 100%; height: 300px;">
+                    <canvas id="realtimeChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="data-section">
+            <h2>運行狀態</h2>
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="label">解鎖狀態：</span>
+                    <span class="value status-pill" id="arm-status">--</span>
+                </div>
+                <div class="data-item">
+                    <span class="label">導航模式：</span>
+                    <span class="value" id="nav-mode">--</span>
+                </div>
+            </div>
+            </div>
+            <div class="data-container">
+                <!-- GPS -->
+                <div class="data-section">
+                    <h2>GPS 資訊</h2>
+                    <div class="data-grid">
+                        <div class="data-item"><span class="label">緯度：</span><span class="value" id="latitude">--</span></div>
+                        <div class="data-item"><span class="label">經度：</span><span class="value" id="longitude">--</span></div>
+                        <div class="data-item"><span class="label">衛星精度：</span><span class="value" id="satellites">--</span></div>
+                    </div>
+                </div>
+                <!-- 姿態 -->
+                <div class="data-section">
+                    <h2>姿態資訊</h2>
+                    <div class="data-grid">
+                        <div class="data-item"><span class="label">橫滾角(Roll)：</span><span class="value" id="roll">--</span></div>
+                        <div class="data-item"><span class="label">俯仰角(Pitch)：</span><span class="value" id="pitch">--</span></div>
+                        <div class="data-item"><span class="label">偏航角(Yaw)：</span><span class="value" id="yaw">--</span></div>
+                    </div>
+                </div>
+                <!-- 速度 -->
+                <div class="data-section">
+                    <h2>速度與方位</h2>
+                    <div class="data-grid">
+                        <div class="data-item"><span class="label">速度：</span><span class="value" id="groundspeed">--</span></div>
+                        <div class="data-item"><span class="label">航向：</span><span class="value" id="heading">--</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            
+
+            <div class="timestamp">最後更新時間：<span id="timestamp">--</span></div>
+        
+        <!-- 右側面板 -->
+        <div class="right-panel">
+            <section id="air_route"></section>
+            <div class="control-panel">
+                <div class="location-input">
+                    <h3>當前位置</h3>
+                    <div id="current-coordinates" class="coordinates"></div>
+                </div>
+                <div class="targets-panel">
+                    <h3>目標點列表</h3>
+                    <fieldset><div id="target-list" class="target-list"></div></fieldset>
+                </div>
+                <div id="distance-result"></div>
+            </div>
+            <div id="map"></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,615 @@
+/* 全局樣式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    padding-top: 80px;
+}
+
+.container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 2.1em;
+    letter-spacing: 1px;
+}
+
+/* 主頁面樣式 */
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.menu-item {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+}
+
+.menu-item h2 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.menu-item p {
+    color: #666;
+}
+
+/* 返回連結 */
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #3498db;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* 連線狀態 */
+.connection-status {
+    margin-bottom: 20px;
+}
+
+.status-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.status {
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-align: center;
+    flex: 1;
+    max-width: 300px;
+}
+
+.status.connected {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.status.disconnected {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* 主要內容區域 */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* 左側面板 */
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 右側面板 */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+    min-height: 800px;
+}
+
+/* 數據容器 */
+.data-container {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.data-section {
+    background: white;
+    padding: 18px 14px 14px 18px;
+    border-radius: 10px;
+    min-width: 0;
+    width: 100%;
+}
+
+.data-section h2 {
+    font-size: 1.2em;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.data-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1.08em;
+}
+
+.data-item:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-size: 1.15em;
+    color: #666;
+}
+
+.value {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 1.8em;
+    letter-spacing: 1px;
+}
+
+/* 視訊容器 */
+.video-container {
+    max-width: 640px;
+    min-width: 640px;
+    width: 640px;
+    height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-container img {
+    width: 640px;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* 當影像載入失敗時顯示的提示 */
+.video-container::after {
+    content: '影像載入中...';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 16px;
+    display: none;
+}
+
+.video-container:empty::after {
+    display: block;
+}
+
+/* 時間戳記 */
+.timestamp {
+    text-align: center;
+    color: #666;
+    margin-top: 10px;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* 控制面板 */
+.control-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#map {
+    flex: 1 1 0;
+    min-height: 900px;
+    height: 900px;
+    width: 100%;
+    border-radius: 14px;
+}
+
+.location-input {
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: grid;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.input-field {
+    display: grid;
+    gap: 5px;
+}
+
+.input-field input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.coordinates {
+    margin-top: 10px;
+    color: #666;
+    font-size: 1.35em;
+    font-weight: bold;
+}
+
+.targets-panel {
+    margin-top: 20px;
+}
+
+.target-list {
+    margin: 10px 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.target-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    gap: 10px;
+}
+
+.target-info {
+    flex: 1;
+}
+
+.target-info span {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.coordinate-inputs {
+    display: grid;
+    gap: 5px;
+}
+
+.coordinate-inputs .input-field {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    align-items: center;
+}
+
+.coordinate-inputs input {
+    width: 100%;
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.target-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.target-actions button {
+    padding: 4px 8px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    width: 60px;
+}
+
+.target-actions button:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+}
+
+.target-actions button:not(:disabled):hover {
+    background: #2980b9;
+}
+
+#distance-result {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+#distance-result div {
+    margin: 5px 0;
+    color: #666;
+}
+
+/* 響應式設計 */
+@media (max-width: 1200px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    .data-container {
+        grid-template-columns: 1fr;
+    }
+    .media-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .video-container, .hud-container {
+        max-width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .data-container {
+        grid-template-columns: 1fr;
+    }
+
+    .video-container img {
+        width: 100%;
+        height: auto;
+    }
+
+    #map {
+        height: 400px;
+    }
+
+    .target-item {
+        flex-direction: column;
+    }
+
+    .target-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    .target-actions button {
+        width: auto;
+    }
+}
+
+.hud-container {
+    max-width: 640px;
+    min-width: 640px;
+    width: 640px;
+    height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hud-container canvas {
+    width: 640px;
+    height: 480px;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    background: #222;
+}
+
+.media-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 28px;
+    margin-bottom: 8px;
+    width: 100%;
+    max-width: 100%;
+}
+
+button, .status {
+    border-radius: 8px !important;
+    font-weight: bold;
+}
+/* style.css (新增或修改) */
+
+.mode-control {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.button-group button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+/* 激活狀態：亮起 */
+.button-group .mode-active {
+    background-color: #007bff; /* 藍色亮起 */
+    color: white;
+    opacity: 1;
+    pointer-events: none; /* 激活狀態下不可點擊，防止重複操作 */
+}
+
+/* 非激活狀態：變灰 */
+.button-group .mode-inactive {
+    background-color: #f0f0f0; /* 淺灰色背景 */
+    color: #666;
+    opacity: 0.6;
+    pointer-events: auto; /* 非激活狀態下可點擊 */
+}
+
+.current-mode-display {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* 如果您想讓「數據連接」和「影像連接」狀態也使用 mode-active/inactive 樣式，也可以將其套用。 */
+html {
+  scroll-behavior: smooth;
+}
+/* 選單清單 */
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #555;
+    margin-left: 30px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: #007bff; /* 滑鼠移上去變藍色 */
+}
+
+/* 基礎導覽列 */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease-in-out; /* 讓滑動變順暢 */
+    z-index: 1000;
+}
+
+/* 被 JS 觸發的隱藏狀態 */
+.nav-hidden {
+    transform: translateY(-100%);
+}
+section {
+    scroll-margin-top: 80px; 
+}
+
+/* 下拉選單容器 */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* 下拉內容 (預設隱藏) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%; /* 出現在導航標題下方 */
+    left: auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    z-index: 1001;
+    border-radius: 8px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+/* 下拉選單內的連結樣式 */
+.dropdown-content a {
+    color: #2c3e50;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95rem;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* 滑鼠滑過下拉連結時 */
+.dropdown-content a:hover {
+    background-color: #237cca;
+    color: white !important;
+}
+
+/* 關鍵：滑鼠滑入 dropdown 時，顯示下拉內容 */
+.dropdown:hover .dropdown-content {
+    display: block;
+    animation: fadeInDown 0.3s ease; /* 加入一個滑入動畫 */
+}
+
+/* 微調下拉箭頭 (選用) */
+.arrow {
+    border: solid #2c3e50;
+    border-width: 0 2px 2px 0;
+    display: inline-block;
+    padding: 3px;
+    margin-left: 5px;
+    transform: rotate(45deg);
+    vertical-align: middle;
+}
+
+/* 下拉選單出現的簡單動畫 */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.status-pill {
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* 讓 ARMED 狀態閃爍，提醒注意安全 */
+.pulse {
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+#map {
+    height: 500px; /* 必須給予明確高度 */
+    width: 100%;
+    background-color: #eee; /* 增加背景色以便偵錯 */
+    margin-top: 10px;
+}
+.boat-icon-container {
+    background: none !important;
+    border: none !important;
+}
+
